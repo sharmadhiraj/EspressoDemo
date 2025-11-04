@@ -5,11 +5,11 @@ plugins {
 
 android {
     namespace "com.sharmadhiraj.espressodemo"
-    compileSdkVersion 33
+    compileSdkVersion 36
     defaultConfig {
         applicationId "com.sharmadhiraj.espressodemo"
-        minSdkVersion 15
-        targetSdkVersion 33
+        minSdkVersion 21
+        targetSdkVersion 36
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -35,10 +35,10 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
 
     //Android test rules and runner support
-    androidTestImplementation 'androidx.test:rules:1.5.0'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
 
     //Espresso
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.5.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-intents:3.7.0'
 }
