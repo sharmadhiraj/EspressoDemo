@@ -1,17 +1,19 @@
 package com.sharmadhiraj.espressodemo;
 
-import static androidx.lifecycle.Lifecycle.State.DESTROYED;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.intent.Intents.intended;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.hasErrorText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static com.sharmadhiraj.espressodemo.Utils.VALID_PASSWORD;
 import static com.sharmadhiraj.espressodemo.Utils.VALID_USERNAME;
-import static junit.framework.TestCase.assertSame;
 
 import android.content.Context;
 
@@ -76,7 +78,7 @@ public class LoginActivityTest {
 
     private void enterUsername(String username) {
         onView(withId(R.id.edt_username))
-                .perform(typeText(username));
+                .perform(typeText(username), closeSoftKeyboard());
     }
 
     private void editTextHasError(int editText, int errorString) {
@@ -86,7 +88,7 @@ public class LoginActivityTest {
 
     private void enterPassword(String password) {
         onView(withId(R.id.edt_password))
-                .perform(typeText(password));
+                .perform(typeText(password), closeSoftKeyboard());
     }
 
     private void clickLogin() {
@@ -100,11 +102,8 @@ public class LoginActivityTest {
     }
 
     private void homeScreenLaunched() {
-        try {
-            Thread.sleep(200);
-        } catch (InterruptedException e) {
-        }
+        onView(withText(R.string.txt_welcome_user)).check(matches(isDisplayed()));
         intended(hasComponent(HomeActivity.class.getName()));
-        assertSame(loginActivityActivityTestRule.getScenario().getState(), DESTROYED);
+        onView(withId(R.id.btn_login)).check(doesNotExist());
     }
 }
